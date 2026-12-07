@@ -1,7 +1,7 @@
 # demo
 some simple animation exercises
 
-每个 demo 一个目录，预览地址 `https://syinho.github.io/demo/demos/<名字>/`，本地打开 `demos/<名字>/index.html`。公共资源在 `public/`，依赖在 `node_modules/`。
+每个 demo 一个目录，预览地址 `https://syinho.github.io/demo/demos/<名字>/`，本地打开 `demos/<名字>/index.html`。公共资源在 `public/`，第三方库在 `public/vendor/`。
 
 ## Canvas
 
