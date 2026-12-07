@@ -1,7 +1,9 @@
         window.onload = function () {
             let canMove = true
             let oUl = document.getElementById('container')
-            let aLi = oUl.getElementsByTagName('li')
+            let aItem = Array.prototype.slice.call(oUl.getElementsByTagName('li'))
+            let drag = null
+            let animating = 0
 
             function debounce(fn, delay) {
                 let timer = null
@@ -30,93 +32,184 @@
                 }
             }
 
-
-
-            for (let i = 0; i < aLi.length; i++) {
-                aLi[i].onmousedown = function (e) {
-                    if (canMove) {
-                        canMove = false
-                        let initItem = this
-                        let initX = e.offsetX
-                        let initY = e.offsetY
-                        let initItemX = this.offsetLeft
-                        let initItemY = this.offsetTop
-                        let cloneInitItem = this.cloneNode(true)
-                        cloneInitItem.className += ' clone'
-                        cloneInitItem.style.top = this.offsetTop + 'px'
-                        cloneInitItem.style.left = this.offsetLeft + 'px'
-                        initItem.innerHTML = ''
-                        oUl.appendChild(cloneInitItem)
-
-                        oUl.onmousemove = function (e) {
-                            e.preventDefault()
-                            let curX = e.pageX - this.offsetLeft - initX
-                            let curY = e.pageY - this.offsetTop - initY
-                            // console.log(`${curX}:${curY}`)
-                            cloneInitItem.style.top = curY + 'px'
-                            cloneInitItem.style.left = curX + 'px'
-                        }
-
-                        cloneInitItem.onmouseup = function (e) {
-                            oUl.onmousemove = null
-                            e.preventDefault()
-                            let minDis = 1000
-                            let targetItem
-                            let curX = cloneInitItem.offsetLeft
-                            let curY = cloneInitItem.offsetTop
-
-                            for (let i = 0; i < aLi.length - 1; i++) {
-                                let dis = calcDis(cloneInitItem, aLi[i])
-                                if (dis < minDis) {
-                                    minDis = dis
-                                    targetItem = aLi[i]
-                                }
-                            }
-                            if (targetItem !== initItem) {
-                                let cloneTargetItem = targetItem.cloneNode(true)
-                                let targetX = targetItem.offsetLeft
-                                let targetY = targetItem.offsetTop
-                                cloneTargetItem.className += ' clone'
-                                cloneTargetItem.style.top = targetX + 'px'
-                                cloneTargetItem.style.left = targetY + 'px'
-                                oUl.appendChild(cloneTargetItem)
-                                targetItem.innerHTML = ''
-
-                                setAnimationAndRemoveCloneItem(cloneInitItem, targetItem, curX, curY, targetX, targetY,
-                                    'cloneInitItemMove')
-                                setAnimationAndRemoveCloneItem(cloneTargetItem, initItem, targetX, targetY, initItemX, initItemY,
-                                    'cloneTargetItemMove')
-                            } else {
-                                setAnimationAndRemoveCloneItem(cloneInitItem, initItem, curX, curY, initItemX, initItemY,
-                                    'loneInitItemMove')
-                            }
-
-                            function calcDis(clone, target) {
-                                let disX = clone.offsetLeft - target.offsetLeft
-                                let disY = clone.offsetTop - target.offsetTop
-                                return Math.sqrt(disX ** 2 + disY ** 2)
-                            }
-
-                            function setAnimationAndRemoveCloneItem(cloneItem, targetItem, startX, startY, endX, endY,
-                                animationName) {
-                                console.log(arguments)
-                                let oStyle = document.createElement('style')
-                                oStyle.innerHTML =
-                                    `@keyframes ${animationName}{0%{top:${startY}px;left:${startX}px;}100%{top:${endY}px;left:${endX}px;}}`
-                                document.head.appendChild(oStyle)
-                                cloneItem.setAttribute('style', `animation:${animationName} .5s ease-in`)
-
-                                cloneItem.addEventListener('animationend', (e) => {
-                                    console.log(`动画执行结束`)
-                                    targetItem.innerHTML = cloneItem.innerHTML
-                                    oUl.removeChild(cloneItem)
-                                    oStyle.parentNode.removeChild(oStyle)
-                                    canMove = true
-                                }, false)
-                            }
-                        }
-                    }
+            /* 页面坐标转容器坐标，去掉边框 */
+            function getLocalPoint(e) {
+                let rect = oUl.getBoundingClientRect()
+                return {
+                    x: e.clientX - rect.left - oUl.clientLeft,
+                    y: e.clientY - rect.top - oUl.clientTop
                 }
             }
+
+            function isInsideBoard(point) {
+                return point.x >= 0 && point.y >= 0 && point.x <= oUl.clientWidth && point.y <= oUl.clientHeight
+            }
+
+            function getCenter(el) {
+                return {
+                    x: el.offsetLeft + el.offsetWidth / 2,
+                    y: el.offsetTop + el.offsetHeight / 2
+                }
+            }
+
+            /* 只在固定的 9 个格子里找 */
+            function findNearestItem(point) {
+                let minDis = Infinity
+                let nearest = null
+                aItem.forEach(function (item) {
+                    let center = getCenter(item)
+                    let dis = Math.hypot(center.x - point.x, center.y - point.y)
+                    if (dis < minDis) {
+                        minDis = dis
+                        nearest = item
+                    }
+                })
+                return nearest
+            }
+
+            /* 克隆块滑到目标位置，结束时回调 */
+            function animateClone(cloneItem, endX, endY, onDone) {
+                let name = 'move-' + Date.now() + '-' + Math.floor(Math.random() * 1000)
+                let startX = cloneItem.offsetLeft
+                let startY = cloneItem.offsetTop
+                let oStyle = document.createElement('style')
+                oStyle.innerHTML =
+                    '@keyframes ' + name + '{0%{left:' + startX + 'px;top:' + startY + 'px;}100%{left:' + endX + 'px;top:' + endY + 'px;}}'
+                document.head.appendChild(oStyle)
+                cloneItem.style.animation = name + ' .35s ease-out'
+                let isDone = false
+
+                function finish() {
+                    if (isDone) {
+                        return
+                    }
+                    isDone = true
+                    if (cloneItem.parentNode) {
+                        cloneItem.parentNode.removeChild(cloneItem)
+                    }
+                    if (oStyle.parentNode) {
+                        oStyle.parentNode.removeChild(oStyle)
+                    }
+                    onDone()
+                    animating -= 1
+                    if (animating <= 0) {
+                        animating = 0
+                        canMove = true
+                    }
+                }
+
+                cloneItem.addEventListener('animationend', finish)
+                /* 动画事件丢了也收尾 */
+                setTimeout(finish, 450)
+            }
+
+            function startDrag(item, e) {
+                let itemRect = item.getBoundingClientRect()
+                let clone = item.cloneNode(true)
+                clone.className += ' clone'
+                clone.style.left = item.offsetLeft + 'px'
+                clone.style.top = item.offsetTop + 'px'
+                oUl.appendChild(clone)
+
+                drag = {
+                    item: item,
+                    clone: clone,
+                    grabX: e.clientX - itemRect.left,
+                    grabY: e.clientY - itemRect.top,
+                    originX: item.offsetLeft,
+                    originY: item.offsetTop
+                }
+                canMove = false
+                item.classList.add('is-empty')
+                item.innerHTML = ''
+
+                /* 监听挂 document，拖出容器也不丢 */
+                document.addEventListener('mousemove', onDragMove)
+                document.addEventListener('mouseup', onDrop)
+                document.addEventListener('keydown', onKeyDown)
+                window.addEventListener('blur', onWindowBlur)
+            }
+
+            function onDragMove(e) {
+                if (drag) {
+                    let point = getLocalPoint(e)
+                    drag.clone.style.left = point.x - drag.grabX + 'px'
+                    drag.clone.style.top = point.y - drag.grabY + 'px'
+                    e.preventDefault()
+                }
+            }
+
+            function onDrop() {
+                endDrag(false)
+            }
+
+            function onWindowBlur() {
+                endDrag(true)
+            }
+
+            function onKeyDown(e) {
+                if (e.key === 'Escape') {
+                    endDrag(true)
+                }
+            }
+
+            /* 松手统一收尾，多个动画用计数控制 */
+            function endDrag(isCancel) {
+                document.removeEventListener('mousemove', onDragMove)
+                document.removeEventListener('mouseup', onDrop)
+                document.removeEventListener('keydown', onKeyDown)
+                window.removeEventListener('blur', onWindowBlur)
+
+                if (!drag) {
+                    return
+                }
+
+                let current = drag
+                let clone = current.clone
+                drag = null
+
+                let center = {
+                    x: clone.offsetLeft + clone.offsetWidth / 2,
+                    y: clone.offsetTop + clone.offsetHeight / 2
+                }
+                let canDrop = !isCancel && isInsideBoard(center)
+                let target = canDrop ? findNearestItem(center) : null
+
+                if (!target || target === current.item) {
+                    /* 放回原位 */
+                    animating += 1
+                    animateClone(clone, current.originX, current.originY, function () {
+                        current.item.classList.remove('is-empty')
+                        current.item.innerHTML = clone.innerHTML
+                    })
+                } else {
+                    /* 和目标格子交换 */
+                    let targetClone = target.cloneNode(true)
+                    targetClone.className += ' clone'
+                    targetClone.style.left = target.offsetLeft + 'px'
+                    targetClone.style.top = target.offsetTop + 'px'
+                    oUl.appendChild(targetClone)
+                    target.classList.add('is-empty')
+                    target.innerHTML = ''
+
+                    animating += 2
+                    animateClone(clone, target.offsetLeft, target.offsetTop, function () {
+                        target.classList.remove('is-empty')
+                        target.innerHTML = clone.innerHTML
+                    })
+                    animateClone(targetClone, current.originX, current.originY, function () {
+                        current.item.classList.remove('is-empty')
+                        current.item.innerHTML = targetClone.innerHTML
+                    })
+                }
+            }
+
+            aItem.forEach(function (item) {
+                item.onmousedown = function (e) {
+                    if (canMove) {
+                        e.preventDefault()
+                        startDrag(item, e)
+                    }
+                }
+            })
         }
-    

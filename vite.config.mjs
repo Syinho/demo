@@ -184,7 +184,8 @@ export default defineConfig({
   // public/ 要按普通目录访问，不能交给 Vite 当静态根
   publicDir: false,
   server: {
-    port: 5173
+    port: 5173,
+    host:'0.0.0.0'
   },
   build: {
     outDir: 'dist',

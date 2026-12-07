@@ -64,4 +64,13 @@
         .clone {
             position: absolute;
             margin: 0;
+            z-index: 10;
+            pointer-events: none;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 拖动时留出的空位 */
+        .item.is-empty {
+            border-style: dashed;
+            background-color: transparent;
         }
