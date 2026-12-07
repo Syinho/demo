@@ -17,10 +17,10 @@
   },
   "homepage": "https://github.com/Syinho/demo#readme",
   "devDependencies": {
+    "@simonwep/pickr": "^1.10.3",
     "bootstrap": "^3.4.1",
     "cropperjs": "^1.5.12",
     "express": "^4.17.1",
     "jquery": "^1.12.1"
-  },
-  "dependencies": {}
+  }
 }

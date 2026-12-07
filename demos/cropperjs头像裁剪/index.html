@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../node_modules/cropperjs/dist/cropper.css">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+    <button class="btn btn-showCrop">选择文件</button>
+    <div class="blackBackGround"></div>
+
+    <div id="tailoring-container">
+        <div id="tailoring-wrapper-one">
+            <input type="file" name="" id="selectImg" accept="image/jpg,image/jpeg,image/png" style="display: none;">
+            <button class="btn" id="selectImgBtn">选择图片</button>
+            <button class="cancelCrop" id="cancelCropBtn">x</button>
+        </div>
+        <div id="tailoring-wrapper-two">
+            <div class="leftArea">
+                <div class="imgCropArea">
+                    <img alt="" id="cropImg" src="">
+                </div>
+            </div>
+            <span class="divider"></span>
+            <div class="rightArea">
+                <div class="imgPreviewArea_square previewImg"></div>
+                <div class="imgPreviewArea_circular previewImg"></div>
+            </div>
+        </div>
+        <div id="tailoring-wrapper-three">
+            <button class="btn btn-reset">复位</button>
+            <button class="btn btn-rotate">旋转</button>
+            <button class="btn btn-scaleX">反转</button>
+            <button class="btn btn-success">确定</button>
+        </div>
+    </div>
+    <script src="../../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../../node_modules/cropperjs/dist/cropper.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>

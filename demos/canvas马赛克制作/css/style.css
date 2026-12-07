@@ -1,0 +1,80 @@
+/* reset start */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        html,
+        body,
+        #app {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            outline: none !important;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* reset end */
+
+
+        /* structure start */
+        canvas {
+            border: 1px solid black;
+            border-radius: 15px;
+        }
+
+        #cvs1 {
+            float: left;
+        }
+
+        #cvs2 {
+            float: right;
+        }
+
+        #aCvs::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        hr {
+            margin-top: 15px;
+        }
+
+        #file1 {
+            display: block;
+            width: 100px;
+            height: 50px;
+            line-height: 50px;
+            border: 1px solid black;
+            border-radius: 5px;
+            background-color: #445698;
+            cursor: pointer;
+            overflow: hidden;
+            margin: 15px auto;
+        }
+
+        #file1>input[type=file] {
+            width: 0;
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        /* structure end */

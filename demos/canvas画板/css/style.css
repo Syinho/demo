@@ -1,0 +1,395 @@
+:root {
+				--bg: #eceef1;
+				--card: #ffffff;
+				--text: #1f2328;
+				--muted: #6b7280;
+				--line: rgba(17, 24, 39, 0.08);
+				--hover: rgba(17, 24, 39, 0.06);
+				--pc: #111827;
+			}
+
+			/* reset start */
+			* {
+				padding: 0;
+				margin: 0;
+				box-sizing: border-box;
+				-webkit-user-select: none;
+				-ms-user-select: none;
+				user-select: none;
+				-webkit-tap-highlight-color: transparent;
+			}
+
+			html,
+			body {
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+				/* 关掉下拉刷新与橡皮筋 */
+				overscroll-behavior: none;
+				background-color: var(--bg);
+			}
+
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+				color: var(--text);
+				font-size: 13px;
+				-webkit-font-smoothing: antialiased;
+			}
+
+			button {
+				font-family: inherit;
+				border: 0;
+				background: transparent;
+				cursor: pointer;
+			}
+
+			a {
+				text-decoration: none;
+			}
+
+			/* reset end */
+
+			/* structure start */
+
+			#app {
+				position: relative;
+				width: 100%;
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+			}
+
+			/* 顶栏 */
+			.topbar {
+				flex: 0 0 auto;
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				height: 38px;
+			}
+
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: 0.02em;
+				white-space: nowrap;
+			}
+
+			.brand-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background-color: var(--pc);
+				transition: background-color 0.2s;
+			}
+
+			.hint {
+				flex: 1 1 auto;
+				min-width: 0;
+				text-align: center;
+				font-size: 12px;
+				color: var(--muted);
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				transition: opacity 0.35s;
+			}
+
+			.hint.is-hidden {
+				opacity: 0;
+			}
+
+			.actions {
+				flex: 0 0 auto;
+				display: flex;
+				align-items: center;
+				gap: 2px;
+			}
+
+			.status {
+				padding-right: 8px;
+				font-size: 12px;
+				color: var(--muted);
+				font-variant-numeric: tabular-nums;
+			}
+
+			/* 通用按钮 */
+			.tool {
+				width: 38px;
+				height: 38px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: 11px;
+				color: var(--text);
+				transition: background-color 0.18s, color 0.18s, transform 0.12s;
+			}
+
+			.tool svg {
+				width: 19px;
+				height: 19px;
+				display: block;
+			}
+
+			.tool:hover {
+				background-color: var(--hover);
+			}
+
+			.tool:active {
+				transform: scale(0.94);
+			}
+
+			.tool:focus-visible {
+				outline: 2px solid rgba(17, 24, 39, 0.35);
+				outline-offset: 2px;
+			}
+
+			.tool:disabled {
+				opacity: 0.28;
+				cursor: default;
+			}
+
+			.tool:disabled:hover {
+				background-color: transparent;
+			}
+
+			.tool:disabled:active {
+				transform: none;
+			}
+
+			.tool.is-active {
+				background-color: #111827;
+				color: #fff;
+			}
+
+			/* 画布 */
+			#cvs {
+				flex: 1 1 0;
+				min-height: 0;
+				width: 100%;
+				display: block;
+				border-radius: 16px;
+				background-color: #fff;
+				/* 点阵纸面 */
+				background-image: radial-gradient(circle, #dfe3e8 1px, transparent 1.2px);
+				background-size: 26px 26px;
+				box-shadow: 0 10px 30px rgba(17, 24, 39, 0.07), 0 1px 2px rgba(17, 24, 39, 0.05);
+				touch-action: none;
+				/* 用自绘光圈代替系统光标 */
+				cursor: none;
+			}
+
+			/* 底部工具条 */
+			.dock {
+				flex: 0 0 auto;
+				align-self: center;
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				padding: 6px;
+				background-color: var(--card);
+				border-radius: 16px;
+				box-shadow: 0 6px 24px rgba(17, 24, 39, 0.08), 0 1px 2px rgba(17, 24, 39, 0.06);
+			}
+
+			.sep {
+				flex: 0 0 auto;
+				width: 1px;
+				height: 20px;
+				margin: 0 3px;
+				background-color: var(--line);
+			}
+
+			.color-btn {
+				width: 40px;
+			}
+
+			.swatch {
+				width: 22px;
+				height: 22px;
+				border-radius: 50%;
+				background-color: var(--pc);
+				box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(17, 24, 39, 0.14);
+				transition: background-color 0.2s;
+			}
+
+			.sizes {
+				display: flex;
+				align-items: center;
+				gap: 2px;
+			}
+
+			.size-btn {
+				width: 34px;
+			}
+
+			.size-btn i {
+				display: block;
+				border-radius: 50%;
+				background-color: var(--pc);
+				transition: background-color 0.2s;
+			}
+
+			.s1 i {
+				width: 4px;
+				height: 4px;
+			}
+
+			.s2 i {
+				width: 7px;
+				height: 7px;
+			}
+
+			.s3 i {
+				width: 11px;
+				height: 11px;
+			}
+
+			.s4 i {
+				width: 16px;
+				height: 16px;
+			}
+
+			.size-btn.is-active i {
+				background-color: #fff;
+			}
+
+			/* 画笔光圈：白圈加深色描边，浅底深底都看得见 */
+			.cursor {
+				position: absolute;
+				top: 0;
+				left: 0;
+				z-index: 15;
+				border-radius: 50%;
+				border: 1.5px solid #fff;
+				box-shadow: 0 0 0 1.5px rgba(17, 24, 39, 0.6), inset 0 0 0 1px rgba(17, 24, 39, 0.35);
+				pointer-events: none;
+				opacity: 0;
+				transition: opacity 0.15s;
+			}
+
+			/* 中心点：标出落笔位置 */
+			.cursor::after {
+				content: "";
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				width: 3px;
+				height: 3px;
+				margin: -1.5px 0 0 -1.5px;
+				border-radius: 50%;
+				background-color: #111827;
+				box-shadow: 0 0 0 1.5px #fff;
+			}
+
+			.cursor.is-visible {
+				opacity: 1;
+			}
+
+			/* 橡皮擦填半透明白 */
+			.cursor.is-eraser {
+				background-color: rgba(255, 255, 255, 0.6);
+			}
+
+			/* 拾色器兜底 */
+			.native-picker {
+				position: fixed;
+				top: 0;
+				left: -100px;
+				width: 1px;
+				height: 1px;
+				opacity: 0;
+			}
+
+			/* 拾色器弹层 */
+			.pcr-app {
+				border-radius: 14px;
+				box-shadow: 0 12px 40px rgba(17, 24, 39, 0.18), 0 1px 3px rgba(17, 24, 39, 0.1);
+			}
+
+			.pcr-app .pcr-swatches > button {
+				border-radius: 50%;
+			}
+
+			/* 手机 */
+			@media (max-width: 560px) {
+				#app {
+					gap: 8px;
+					padding: calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+				}
+
+				.topbar {
+					height: 34px;
+					gap: 6px;
+				}
+
+				.hint-keys {
+					display: none;
+				}
+
+				.status {
+					display: none;
+				}
+
+				.tool {
+					width: 34px;
+					height: 34px;
+					border-radius: 10px;
+				}
+
+				.tool svg {
+					width: 17px;
+					height: 17px;
+				}
+
+				#cvs {
+					border-radius: 12px;
+				}
+
+				.dock {
+					padding: 5px;
+					border-radius: 14px;
+				}
+
+				.color-btn {
+					width: 36px;
+				}
+
+				.size-btn {
+					width: 30px;
+					height: 34px;
+				}
+			}
+
+			/* 横屏手机 */
+			@media (max-height: 480px) {
+				#app {
+					gap: 6px;
+					padding-top: calc(6px + env(safe-area-inset-top));
+					padding-bottom: calc(6px + env(safe-area-inset-bottom));
+				}
+
+				.topbar {
+					height: 30px;
+				}
+
+				.dock {
+					padding: 4px;
+				}
+
+				.tool {
+					width: 32px;
+					height: 32px;
+				}
+
+				.size-btn {
+					width: 28px;
+				}
+			}
+
+			/* structure end */

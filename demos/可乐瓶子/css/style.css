@@ -1,0 +1,64 @@
+/* reset start */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        html,
+        body,
+        #app {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            outline: none !important;
+        }
+
+        /* reset end */
+
+
+        /* structure start */
+        #container {
+            width: 194px;
+            height: 336px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -168px 0 0 -97px;
+            overflow: hidden;
+        }
+
+        .pingzi {
+            width: 100%;
+            height: 100%;
+            background: url('../img/coke_can.png') no-repeat center center / cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .bgWrapper {
+            width: 1074px;
+            height: 280px;
+            position: absolute;
+            top: 10px;
+            left: 0;
+            background: url('../img/coke_bg.jpg') repeat;
+        }
+
+        /* structure end */

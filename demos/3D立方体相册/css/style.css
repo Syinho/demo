@@ -1,0 +1,170 @@
+/* reset start */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        html,
+        body,
+        #app {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            outline: none !important;
+        }
+
+        /* reset end */
+
+
+        /* structure start */
+        #app {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        ul {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            /* perspective: 800px; */
+            transform-style: preserve-3d;
+            top: 50%;
+            left: 50%;
+            margin: -150px 0 0 -150px;
+            /* transform: rotateX(-30deg); */
+        }
+
+        ul:hover>li:nth-of-type(1) {
+            transform: translateZ(200px);
+        }
+
+        ul:hover>li:nth-of-type(2) {
+            transform: rotateY(90deg) translateZ(200px);
+        }
+
+        ul:hover>li:nth-of-type(3) {
+            transform: rotateY(-90deg) translateZ(200px);
+        }
+
+        ul:hover>li:nth-of-type(4) {
+            transform: translateZ(-200px);
+        }
+
+        ul:hover>li:nth-of-type(5) {
+            transform: rotateX(90deg) translateZ(200px);
+        }
+
+        ul:hover>li:nth-of-type(6) {
+            transform: rotateX(-90deg) translateZ(200px);
+        }
+
+        li {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform .5s;
+        }
+
+        li:nth-of-type(1) {
+            transform: translateZ(100px);
+        }
+
+        li:nth-of-type(2) {
+            transform: rotateY(90deg) translateZ(100px);
+        }
+
+        li:nth-of-type(3) {
+            transform: rotateY(-90deg) translateZ(100px);
+        }
+
+        li:nth-of-type(4) {
+            transform: translateZ(-100px);
+        }
+
+        li:nth-of-type(5) {
+            transform: rotateX(90deg) translateZ(100px);
+        }
+
+        li:nth-of-type(6) {
+            transform: rotateX(-90deg) translateZ(100px);
+        }
+
+        li:nth-of-type(7) {
+            width: 50%;
+            height: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(50px);
+        }
+
+        li:nth-of-type(8) {
+            width: 50%;
+            height: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateY(90deg) translateZ(50px);
+        }
+
+        li:nth-of-type(9) {
+            width: 50%;
+            height: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateY(-90deg) translateZ(50px);
+        }
+
+        li:nth-of-type(10) {
+            width: 50%;
+            height: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(-50px);
+        }
+
+        li:nth-of-type(11) {
+            width: 50%;
+            height: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(90deg) translateZ(50px);
+        }
+
+        li:nth-of-type(12) {
+            width: 50%;
+            height: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(-90deg) translateZ(50px);
+        }
+
+        li>img {
+            width: 100%;
+            height: 100%;
+            opacity: .5;
+        }
+
+        /* structure end */
